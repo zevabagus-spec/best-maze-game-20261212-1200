@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Deep — a maze worth getting lost in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Lantern Deep</h1>
+        <p>Find the sun-key. Reach the golden gate. Beat the clock.</p>
+      </div>
+    </div>
+    <div id="hud" aria-label="Run statistics">
+      <div class="stat"><span>Level</span><strong id="hud-level">1</strong></div>
+      <div class="stat"><span>Time</span><strong id="hud-time">0:00.0</strong></div>
+      <div class="stat"><span>Steps</span><strong id="hud-steps">0</strong></div>
+      <div class="stat"><span>Gems</span><strong id="hud-gems">0/0</strong></div>
+      <div class="stat"><span>Score</span><strong id="hud-score">0</strong></div>
+    </div>
+  </header>
+
+  <section id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="880" height="620" aria-label="Maze play field"></canvas>
+      <div id="banner" hidden>
+        <h2 id="banner-title">Lantern Deep</h2>
+        <p id="banner-text"></p>
+        <button id="banner-button" type="button">Enter the maze</button>
+        <p id="banner-keys">WASD / arrows move &middot; click a corridor to walk there &middot; Shift dash</p>
+      </div>
+      <div id="toast" hidden></div>
+    </div>
+
+    <aside id="side">
+      <section class="panel" id="map-panel">
+        <div class="panel-head"><h2>Map</h2><span id="map-percent">0% charted</span></div>
+        <canvas id="minimap" width="264" height="264" aria-label="Explored maze map"></canvas>
+        <div id="legend">
+          <span><i class="dot you"></i>You</span>
+          <span><i class="dot key"></i>Sun-key</span>
+          <span><i class="dot gate"></i>Golden gate</span>
+          <span><i class="dot gem"></i>Gem</span>
+        </div>
+      </section>
+
+      <section class="panel" id="objective-panel">
+        <h2>Objective</h2>
+        <p id="objective">Take the sun-key, then escape through the golden gate.</p>
+        <div id="key-state"><span id="key-icon">&#128273;</span><span id="key-text">Gate locked — key not found</span></div>
+        <div id="compass-row">
+          <canvas id="compass" width="54" height="54" aria-hidden="true"></canvas>
+          <p id="compass-text">The needle points to the key.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="tools-panel">
+        <h2>Tools</h2>
+        <ul>
+          <li><kbd>Space</kbd> chalk mark <b id="tool-chalk">x12</b></li>
+          <li><kbd>F</kbd> flare — charts nearby <b id="tool-flare">x3</b></li>
+          <li><kbd>Shift</kbd> dash <span id="dash-meter"><i id="dash-fill"></i></span></li>
+          <li><kbd>R</kbd> new maze &middot; <kbd>P</kbd> pause &middot; <kbd>M</kbd> sound</li>
+        </ul>
+        <p id="warning">Pale wisps drift the corridors. A touch costs +5 seconds.</p>
+      </section>
+    </aside>
+  </section>
+
+  <footer id="footbar">
+    <span>Move: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows, or click a corridor</span>
+    <span id="best">Best escape: —</span>
+    <span id="seed-label"></span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
